@@ -91,21 +91,4 @@
 | updated_at  | datetime  | not null                       |
 + `belongs_to trail`
 + `belongs_to user`
-
-## `tags`
-| column name | data type | details               |
-|-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| description | string    | not null              |
-| created_at  | datetime  | not null              |
-| updated_at  | datetime  | not null              |
-+ `belongs_to trail through trail_tags`
-
-## `trail_tags`
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| tag_id      | integer   | not null, indexed, foreign key |
-| trail_id    | integer   | not null, indexed, foreign key |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
+                 |
