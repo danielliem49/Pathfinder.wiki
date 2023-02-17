@@ -15,7 +15,7 @@
 + `has_many reviews`
 + `has_many photos`
 
-##`trails`
+## `trails`
 | column name      | data type | details               |
 |------------------|-----------|-----------------------|
 | id               | integer   | not null, primary key |
@@ -39,7 +39,7 @@
 + `has_many photos`
 + `has_many tags through trail_tags`
 
-##`parks`
+## `parks`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
@@ -59,7 +59,7 @@
 + `has_many reviews through trails`
 + `has_many photos through trails`
 
-##`reviews`
+## `reviews`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
@@ -92,7 +92,7 @@
 + `belongs_to trail`
 + `belongs_to user`
 
-##`tags`
+## `tags`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | id          | integer   | not null, primary key |
@@ -101,7 +101,7 @@
 | updated_at  | datetime  | not null              |
 + `belongs_to trail through trail_tags`
 
-##`trail_tags`
+## `trail_tags`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
