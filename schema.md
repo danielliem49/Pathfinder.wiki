@@ -80,7 +80,7 @@
 + `belongs_to user`
 + `has_many photos`
 
-##`photos`
+## `photos`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
