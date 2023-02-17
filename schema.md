@@ -1,0 +1,111 @@
+## `users`
+| column name     | data type | details                   |
+|-----------------|-----------|---------------------------|
+| id              | integer   | not null, primary key     |
+| bio             | text      |                           |
+| first_name      | string    | not null                  |
+| last_name       | string    | not null                  |
+| email           | string    | not null, indexed, unique |
+| password_digest | string    | not null                  |
+| session_token   | string    | not null, indexed, unique |
+| created_at      | datetime  | not null                  |
+| updated_at      | datetime  | not null                  |
++ index on `email, unique: true`
++ index on `session_token, unique: true`
++ `has_many reviews`
++ `has_many photos`
+
+##`trails`
+| column name      | data type | details               |
+|------------------|-----------|-----------------------|
+| id               | integer   | not null, primary key |
+| trail_name       | string    | not null, indexed     |
+| longitude        | float     | not null              |
+| latitude         | float     | not null              |
+| length           | integer   | not null              |
+| difficulty_level | string    | not null              |
+| elevation_gain   | integer   | not null              |
+| route_type       | string    | not null              |
+| estimated_time   | string    | not null              |
+| description      | text      | not null              |
+| country          | string    | not null              |
+| city             | string    | not null              |
+| park_id          | integer   | not null, foreign key |
+| created_at       | datetime  | not null              |
+| updated_at       | datetime  | not null              |
++ index on `trail_name, unique: true`
++ index on `park_id, unique: true`
++ `belongs_to park`
++ `has_many photos`
++ `has_many tags through trail_tags`
+
+##`parks`
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | not null, primary key |
+| park_name   | string    | not null, indexed     |
+| longitude   | float     | not null              |
+| latitude    | float     | not null              |
+| acreage .   | integer   | not null              |
+| contact     | string    | not null              |
+| description | text      | not null              |
+| country     | string    | not null              |
+| state       | string    | not null              |
+| created_at  | datetime  | not null              |
+| updated_at  | datetime  | not null              |
++ index on `park_name, unique: true`
++ `belongs_to park`
++ `has_many trails`
++ `has_many reviews through trails`
++ `has_many photos through trails`
+
+##`reviews`
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| user_id     | integer   | not null, indexed, foreign key |
+| trail_id    | integer   | not null, indexed, foreign key |
+| photo_id    | integer   | not null                       |
+| rating      | integer   | not null                       |
+| description | text      | not null                       |
+| tag         | string    | not null                       |
+| date_hiked  | date      | not null                       |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
++ `user_id` references `users`
++ `trail_id` references `trails`
++ index on `[:trail_id, :user_id], unique: true`
++ index on `:photo_id, unique: true`
++ `belongs_to trail`
++ `belongs_to user`
++ `has_many photos`
+
+##`photos`
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| trail_id    | integer   | not null, indexed, foreign key |
+| user_id     | integer   | not null, indexed, foreign key |
+| address     | string    | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
++ `belongs_to trail`
++ `belongs_to user`
+
+##`tags`
+| column name | data type | details               |
+|-------------|-----------|-----------------------|
+| id          | integer   | not null, primary key |
+| description | string    | not null              |
+| created_at  | datetime  | not null              |
+| updated_at  | datetime  | not null              |
++ `belongs_to trail through trail_tags`
+
+##`trail_tags`
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| tag_id      | integer   | not null, indexed, foreign key |
+| trail_id    | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
