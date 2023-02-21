@@ -20,8 +20,8 @@
 |------------------|-----------|-----------------------|
 | id               | integer   | not null, primary key |
 | trail_name       | string    | not null, indexed     |
-| longitude        | float     | not null              |
 | latitude         | float     | not null              |
+| longitude        | float     | not null              |
 | length           | integer   | not null              |
 | difficulty_level | string    | not null              |
 | elevation_gain   | integer   | not null              |
