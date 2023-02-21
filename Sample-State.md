@@ -1,3 +1,4 @@
+```js
 {
 entities: {
   users: {
@@ -12,7 +13,7 @@ entities: {
   trails: {
     5: {
       id: 5,
-      trail_name: Gray Whale Cove Trail
+      trail_name: "Gray Whale Cove Trail",
       latitude: 37.56,
       longitude: -122.51,       
       length: 2.2,       
@@ -35,7 +36,7 @@ entities: {
       country: "United States",       
       state: "California"
     }
-  }
+  },
   reviews: {
       1: {
          id: 1, 
@@ -45,7 +46,8 @@ entities: {
          tag: "Hiking",
          description: "Nevermind.",
          date_hiked: 2023-2-20
-      }
+        }
     }
   }
 }
+```
