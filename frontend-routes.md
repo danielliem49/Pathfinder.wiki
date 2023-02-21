@@ -1,20 +1,32 @@
 ## Frontend Routes
 + `/`
   + `Splash`
+  + `SearchBar`
+  + `SignUp`
+  + `LogIn`
 + `/login`
-  + `SessionForm`
+  + `LogInForm`
 + `/signup`
-  + `SessionForm`
-+ `/feed`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/users/:userId`
-  + `ProfileComponent`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/chirps/new`
-  + `ChirpForm`
-+ `/chirps/:chirpId`
-  + `ChirpShow`
-+ `/chirps/:chirpId/edit`
-  + `ChirpForm`
+  + `SignUpForm`
++ `/trails/:trailId`
+  + `TrailHeader`
+  + `TrailIconBar`
+  + `TrailContent`
+    + `TrailDescription`
+    + `TrailInfo (length, elevation_gain, route_type)`
+    + `Tags`
+  + `Sidebar`
+    + `Minimap`
+    + `NearbyTrails`
+  + `Reviews`
+    + `Review`
++ `/parks/:parkId`
+  + `ParkPhotoSlider`
+  + `ParkContent`
+    + `ParkDescription`
+    + `ParkMap`
+    + `ParkIconBar`
+    + `ParkInformation`
++ `/trails/:id/photos`
+  + `TrailPhotoGrid`
+  + `TrailPhotoSwipe`
