@@ -7,3 +7,5 @@ Welcome to the Hike-A-Trail wiki!
 + [Feature List](feature-list)
 + [Schema](schema)
 + [Sample State](sample-state)
++ [Backend Routes](backend-routes)
++ [Frontend Routes](frontend-routes)
