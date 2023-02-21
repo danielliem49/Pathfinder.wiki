@@ -34,7 +34,6 @@
 | created_at       | datetime  | not null              |
 | updated_at       | datetime  | not null              |
 + index on `trail_name, unique: true`
-+ index on `park_id, unique: true`
 + `belongs_to park`
 + `has_many photos`
 + `has_many tags through trail_tags`
