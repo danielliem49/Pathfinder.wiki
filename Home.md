@@ -6,4 +6,4 @@ Welcome to the Hike-A-Trail wiki!
 
 + [Feature List](feature-list)
 + [Schema](schema)
-+ [Sample State](sample state)
++ [Sample State](sample-state)
