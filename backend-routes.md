@@ -7,8 +7,7 @@
 ## API Endpoints
 
 ### `users`
-+ `GET /api/users` - returns a user's info
-+ `PATCH /api/users` - edit a user's info
++ `GET /api/users/:id` - returns a specific user's info
 + `POST /api/users` - sign up
 
 ### `session`
@@ -24,7 +23,6 @@
 + `GET /api/parks/:id` - returns a trail
 
 ### `reviews`
-+ `GET /api/trails/:trails_id/reviews` - returns reviews for a trail
-
-### `photos`
-+ `GET /api/trails/:trails_id/photos` - returns photos for a trail
++ `POST /api/reviews` - create review for a trail
++ `PUT /api/reviews/:id` - update review for a trail
++ `DELETE /api/reviews/:id` - delete review for a trail
