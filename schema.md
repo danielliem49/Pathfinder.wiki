@@ -1,15 +1,15 @@
 ## `users`
 | column name     | data type | details                   |
 |-----------------|-----------|---------------------------|
-| id              | integer   | not null, primary key     |
-| bio             | text      |                           |
-| first_name      | string    | not null                  |
-| last_name       | string    | not null                  |
-| email           | string    | not null, indexed, unique |
-| password_digest | string    | not null                  |
-| session_token   | string    | not null, indexed, unique |
-| created_at      | datetime  | not null                  |
-| updated_at      | datetime  | not null                  |
+| `id`              | integer   | not null, primary key     |
+| `bio`             | text      |                           |
+| `first_name`      | string    | not null                  |
+| `last_name`       | string    | not null                  |
+| `email`           | string    | not null, indexed, unique |
+| `password_digest` | string    | not null                  |
+| `session_token`   | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
 + index on `email, unique: true`
 + index on `session_token, unique: true`
 + `has_many reviews`
@@ -18,21 +18,20 @@
 ## `trails`
 | column name      | data type | details               |
 |------------------|-----------|-----------------------|
-| id               | integer   | not null, primary key |
-| trail_name       | string    | not null, indexed     |
-| latitude         | float     | not null              |
-| longitude        | float     | not null              |
-| length           | integer   | not null              |
-| difficulty_level | string    | not null              |
-| elevation_gain   | integer   | not null              |
-| route_type       | string    | not null              |
-| estimated_time   | string    | not null              |
-| description      | text      | not null              |
-| country          | string    | not null              |
-| city             | string    | not null              |
-| park_id          | integer   | not null, foreign key |
-| created_at       | datetime  | not null              |
-| updated_at       | datetime  | not null              |
+| `id`               | integer   | not null, primary key |
+| `trail_name`       | string    | not null, indexed     |
+| `latitude`         | float     | not null              |
+| `longitude`        | float     | not null              |
+| `length`           | integer   | not null              |
+| `difficulty_level` | string    | not null              |
+| `elevation_gain`   | integer   | not null              |
+| `route_type`       | string    | not null              |
+| `estimated_time`   | string    | not null              |
+| `description`      | text      | not null              |
+| `tags`             | string    | default: "            |
+| `park_id`          | integer   | not null, foreign key |
+| `created_at`       | datetime  | not null              |
+| `updated_at`       | datetime  | not null              |
 + index on `trail_name, unique: true`
 + `belongs_to park`
 + `has_many photos`
@@ -41,17 +40,16 @@
 ## `parks`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
-| id          | integer   | not null, primary key |
-| park_name   | string    | not null, indexed     |
-| longitude   | float     | not null              |
-| latitude    | float     | not null              |
-| acreage .   | integer   | not null              |
-| contact     | string    | not null              |
-| description | text      | not null              |
-| country     | string    | not null              |
-| state       | string    | not null              |
-| created_at  | datetime  | not null              |
-| updated_at  | datetime  | not null              |
+| `id`          | integer   | not null, primary key |
+| `park_name`   | string    | not null, indexed     |
+| `longitude`   | float     | not null              |
+| `latitude`    | float     | not null              |
+| `contact`     | string    | not null              |
+| `description` | text      | not null              |
+| `country`     | string    | not null              |
+| `state`       | string    | not null              |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
 + index on `park_name, unique: true`
 + `belongs_to park`
 + `has_many trails`
