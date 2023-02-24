@@ -25,7 +25,8 @@ entities: {
       estimated_time: "Est. 54m",       
       description: "Head out on this 2.2-mile out-and-back trail near Pacifica, California. Generally considered an easy route, it takes an average of 54 min to complete. This is a very popular area for birding, hiking, and running, so you'll likely encounter other people while exploring. The trail is open year-round and is beautiful to visit anytime. Dogs are welcome and may be off-leash in some areas.",       
       tags: "Pacifica Seaside",
-      park_id: 10
+      park_id: 10,
+      photoUrls: ["sampleURL.com"]
     }
   },
   parks: {
