@@ -50,6 +50,10 @@ entities: {
          date_hiked: 2023-2-20
         }
     }
-  }
+  },
+errors: {
+   login: ["Incorrect username/password combination"],
+  },
+session: { curretnUserId: 1 }
 }
 ```
