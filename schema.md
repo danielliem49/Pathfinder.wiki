@@ -65,7 +65,6 @@
 | photo_id    | integer   | not null                       |
 | rating      | integer   | not null                       |
 | description | text      | not null                       |
-| tag         | string    | not null                       |
 | date_hiked  | date      | not null                       |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
